@@ -1,0 +1,43 @@
+:root {
+    --c-blue: #1b75bc;
+    --c-blue-hover: #1869a9;
+    --c-blue-deep: #21438b;
+    --c-blue-dark: #0855a5;
+    --c-orange: #f7941d;
+    --c-orange-2: #f6861f;
+    --c-orange-hover: #f0780a;
+    --c-text: #111111;
+    --c-white: #ffffff;
+    --c-grey-active: #999999;
+    --c-grey-sub-active: #b3b3b3;
+    --c-tint: #eef5fb;
+    --c-tint-2: #f5f8fc;
+    --c-line: #edf1f6;
+    --c-line-2: #e8eef5;
+    --c-shadow: 16, 42, 76;
+
+    --font-body: 'Sora', sans-serif;
+    --font-sans: 'Sora', sans-serif;
+
+    --sheet-xs: 340px;
+    --sheet-sm: 540px;
+    --sheet-md: 720px;
+    --sheet-lg: 940px;
+    --sheet-xl: 1140px;
+    --sheet-xxl: 1320px;
+    --sheet: var(--sheet-xs);
+
+    --header-h: 98.1188px;
+    --z-header: 20;
+    --z-drawer: 1001;
+    --z-wa: 999;
+}
+
+@media (min-width: 576px) { :root { --sheet: var(--sheet-sm); } }
+@media (min-width: 768px) { :root { --sheet: var(--sheet-md); --header-h: 89.9938px; } }
+@media (min-width: 992px) { :root { --sheet: var(--sheet-lg); } }
+@media (min-width: 1200px) { :root { --sheet: var(--sheet-xl); } }
+@media (min-width: 1400px) { :root { --sheet: var(--sheet-xxl); } }
+
+/* Pages the theme built in its "xl" mode (the blog) keep the 1140px sheet on wide screens. */
+@media (min-width: 1400px) { [data-sheet="xl"] { --sheet: var(--sheet-xl); } }

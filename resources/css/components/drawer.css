@@ -1,0 +1,150 @@
+/* Mobile menu panel (< 992px). */
+.drawer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    overflow: hidden;
+}
+
+.drawer .drawer__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 25, 45, 0.315);
+}
+
+.drawer .drawer__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 250px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--c-white);
+    box-shadow: 6px 0 30px rgba(0, 0, 0, 0.18);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.drawer.is-open .drawer__panel {
+    transform: none;
+}
+
+.drawer .drawer__close {
+    display: block;
+    width: 22px;
+    height: 28px;
+    margin: 20px 20px 0 208px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-blue);
+    font: 400 16px/16px var(--font-sans);
+    text-align: right;
+    cursor: pointer;
+}
+
+.drawer .drawer__close::before {
+    content: "\2715";
+    font-size: 28px;
+}
+
+.drawer .drawer__list {
+    margin: 20px 0 0;
+    padding: 0 20px;
+    list-style: none;
+}
+
+.drawer .drawer__item {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--c-line);
+}
+
+.drawer .drawer__link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    color: var(--c-blue);
+    font: 500 17px/17px var(--font-sans);
+    letter-spacing: normal;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.drawer .drawer__link[data-nav-active] {
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--c-orange);
+}
+
+.drawer .drawer__link[aria-controls]::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.75em;
+    height: 1em;
+    margin-left: auto;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23808080' d='M5.2 13.9c.3.3.9 0 1.2-.3l5.3-5.2c.3-.3.3-.8 0-1.1l-5.4-5c-.3-.3-.7-.5-1-.2-.3.4-.3.9 0 1.2l5 4.7-5.1 4.8c-.3.3-.3.8 0 1.1Z'/%3E%3C/svg%3E") no-repeat 100% 50% / 50% auto;
+}
+
+.drawer .drawer__link[aria-expanded="true"]::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23808080' d='M2.1,5.2L2.1,5.2c0.3-0.3,0.8-0.3,1.1,0L8,10.3l4.7-5C13,5,13.5,5,13.9,5.3l0,0c0.3,0.3,0.1,0.7-0.2,1l-5,5.4c-0.3,0.3-0.8,0.3-1.1,0L2.4,6.4C2.1,6.1,1.8,5.5,2.1,5.2z'/%3E%3C/svg%3E");
+}
+
+.drawer .drawer__sub {
+    overflow: hidden;
+    margin: 0;
+    padding: 0 0 0 20px;
+    list-style: none;
+    background: var(--c-tint-2);
+    transition: max-height 0.2s ease;
+}
+
+.drawer .drawer__sub li {
+    margin: 0;
+    padding: 0;
+}
+
+.drawer .drawer__sublink {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 0;
+    color: var(--c-blue);
+    font: 500 15px/15px var(--font-sans);
+    text-decoration: none;
+}
+
+.drawer .drawer__sublink[data-nav-active] {
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--c-orange);
+}
+
+.drawer a:focus,
+.drawer button:focus {
+    outline: none;
+}
+
+.drawer a:focus-visible,
+.drawer button:focus-visible {
+    outline: 3px solid var(--c-orange);
+    outline-offset: -3px;
+}
+
+@media (min-width: 992px) {
+    .drawer {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer .drawer__panel,
+    .drawer .drawer__sub {
+        transition: none;
+    }
+}

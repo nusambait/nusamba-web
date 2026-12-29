@@ -1,0 +1,969 @@
+/* Floating WhatsApp */
+.floating-wa {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #25D366;
+    color: #ffffff !important;
+
+    padding: 10px 18px 10px 10px;
+    border-radius: 100px;
+
+    text-decoration: none;
+    font-family: 'Sora', sans-serif;
+
+    box-shadow: 0 10px 25px rgba(37,211,102,0.35);
+
+    overflow: hidden;
+
+    width: 64px;
+    height: 64px;
+
+    transition: all 0.35s ease;
+}
+
+.floating-wa:hover,
+.floating-wa:focus-visible,
+.floating-wa .wa-text,
+.floating-wa .wa-title,
+.floating-wa .wa-subtitle {
+    color: #ffffff !important;
+}
+
+/* Hover expand */
+.floating-wa:hover {
+    width: 220px;
+}
+
+/* Icon circle */
+.wa-icon {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+/* WhatsApp Icon */
+.wa-icon img {
+    width: 26px;
+    height: 26px;
+}
+
+/* Text */
+.wa-text {
+    white-space: nowrap;
+
+    opacity: 0;
+    transform: translateX(10px);
+
+    transition: all 0.3s ease;
+}
+
+/* Show text on hover */
+.floating-wa:hover .wa-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Title */
+.wa-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Subtitle */
+.wa-subtitle {
+    font-size: 11px;
+    opacity: 0.9;
+    margin-top: 4px;
+}
+
+/* Mobile */
+@media (max-width:768px){
+
+    .floating-wa{
+        width: 58px;
+        height: 58px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .floating-wa:hover{
+        width: 200px;
+    }
+
+    .wa-icon{
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .wa-icon img{
+        width: 22px;
+        height: 22px;
+    }
+
+}
+
+
+.cms-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ---------- CMS components ---------- */
+.cms-footer-link{color:inherit;text-decoration:none}
+.cms-footer-link:hover{text-decoration:underline}
+.cms-alert{margin:0 0 16px;padding:14px 16px;border-radius:10px;font:500 .95rem/1.5 "DM Sans",sans-serif}
+.cms-alert ul{margin:0;padding-left:18px}
+.cms-alert-success{background:#e7f6ee;color:#14663c;border:1px solid #bfe5cf}
+.cms-alert-error{background:#fdecea;color:#9b1c1c;border:1px solid #f5c6c2}
+.cms-doc-pending{display:inline-block;padding:10px 16px;border-radius:8px;background:#eef2f6;color:#5b6775;font:600 .85rem "DM Sans",sans-serif;white-space:nowrap;cursor:default}
+.cms-doc-empty{margin:24px auto;text-align:center;color:#5b6775;font-family:"DM Sans",sans-serif}
+.cms-page-title{margin:0 0 24px;text-align:center;color:#1b75bc;font:700 2.25rem "DM Sans",sans-serif}
+.cms-pagination nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px 0}
+.cms-page{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:8px;border:1px solid #dbe3ea;color:#1b75bc;text-decoration:none;font-family:"DM Sans",sans-serif}
+.cms-page.is-current{background:#1b75bc;color:#fff;border-color:#1b75bc}
+.cms-page.is-disabled{opacity:.4}
+.riplay-panel[hidden]{display:none}
+.file-list{margin:10px 0 0;padding:0;list-style:none;font:.85rem "DM Sans",sans-serif;color:#374151}
+.upload-box.is-drag{border-color:#1b75bc;background:#f0f6fc}
+
+/* ---------- Interaction polish ---------- */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #f7941d;outline-offset:2px}
+.cms-btn,.btn-detail,.btn-download,.btn-submit{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.cms-nav-popup{transition:opacity .15s ease}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+img{max-width:100%}
+.cms-input,.form-input,.form-select,.form-textarea{font-size:16px}
+.job-card,.doc-item{transition:box-shadow .2s ease}
+.job-card:hover{box-shadow:0 10px 28px rgba(27,117,188,.14)}
+
+/* Solid header: on overlap pages the nav sat unreadably on top of the hero photo */
+.cms-header{background-color:#fff}
+.card-title{color:#fff!important}
+.cms-popupmenu-items .cms-nav-link{padding:12px 24px!important;min-height:44px}
+.cms-popupmenu-items .cms-nav-popup .cms-nav-link{padding-left:40px!important}
+
+/* Legal text (OJK/LPS) was 10px */
+.cms-footer .cms-text-13,.cms-footer .cms-text-14{font-size:.75rem!important;line-height:1.5}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width:991px){
+  .cms-footer .cms-layout-cell-3 .cms-text{white-space:normal;word-break:break-word}
+}
+
+/* ---------- Phones: the theme's fixed min-heights make pages extremely long ---------- */
+@media (max-width:767px){
+  .cms-section-1 ~ section .cms-layout-cell,.cms-section-1 ~ section .cms-container-layout{min-height:0!important}
+  section .cms-layout-cell>.cms-container-layout{padding-bottom:24px}
+  section[id] .cms-sheet{min-height:0!important}
+  section[id] .cms-sheet>.cms-layout-wrap,section[id] .cms-group,section[id] .cms-text,section[id] .cms-image,section[id] .cms-list{max-width:100%}
+  section[id] .cms-text{word-break:break-word}
+  .cms-footer .cms-sheet{min-height:0!important}
+  .cms-footer .cms-layout-cell,.cms-footer .cms-container-layout{min-height:0!important;width:100%!important;max-width:100%!important}
+  .cms-footer .cms-list{width:100%!important;margin-left:0!important;margin-right:0!important}
+  .cms-footer .cms-text:not(.cms-text-1){width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;white-space:normal!important}
+  .cms-footer .cms-btn{white-space:normal!important;text-align:left;min-height:44px;display:inline-flex!important;align-items:center}
+  .cms-footer .cms-text-13 .cms-btn{min-height:0;display:inline!important}
+  .cms-hamburger-link{min-width:44px;min-height:44px;display:inline-flex!important;align-items:center;justify-content:center}
+  .cms-footer .cms-group-1{margin-left:0!important;margin-right:0!important;max-width:100%}
+  .cms-footer-link{display:inline-block;padding:8px 0}
+  .floating-wa{right:14px;bottom:14px}
+  .floating-wa:hover{width:58px}
+  .floating-wa:hover .wa-text{opacity:0}
+  a.cms-btn,button.cms-btn{min-height:44px}
+  .btn-detail,.btn-download,.btn-submit{min-height:44px}
+  .doc-item{flex-direction:column;align-items:flex-start}
+  .doc-item .btn-download,.doc-item .cms-doc-pending{align-self:stretch;justify-content:center;text-align:center}
+  .job-meta-group{flex-wrap:wrap}
+  .cms-page-title{font-size:1.75rem}
+  .cms-footer .cms-group-1 .cms-text-1{margin:-23px 0 0 52px!important;width:auto!important;max-width:calc(100% - 60px)}
+  .cms-footer .cms-group-1{height:auto!important;min-height:0!important}
+  /* Logo / image strips: compact two-column grid instead of one huge logo per screen */
+  section[id] .cms-layout-row:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child){flex-direction:row!important;flex-wrap:wrap!important;gap:0}
+  section[id] .cms-layout-row:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child)>.cms-layout-cell{flex:0 0 50%!important;width:50%!important;max-width:50%!important;min-height:0!important}
+  section[id] .cms-layout-row>.cms-layout-cell>.cms-container-layout:has(>.cms-image:only-child){padding:12px!important;min-height:0!important}
+  section[id] .cms-layout-row>.cms-layout-cell>.cms-container-layout>.cms-image:only-child{width:100%!important;height:84px!important;margin:0!important;object-fit:contain;background-size:contain!important;background-position:center!important}
+  section[id]:has(.cms-layout-row>.cms-layout-cell>.cms-container-layout>.cms-image:only-child)>.cms-sheet>*{margin-top:24px!important;margin-bottom:24px!important}
+  /* Home benefits: the stat pills were squeezed to 100px wide */
+  body:has(#carousel-0900) #block-9 .cms-layout-wrap{width:calc(100% - 48px)!important;margin-left:24px!important;margin-right:24px!important}
+  body:has(#carousel-0900) #block-9 .cms-layout-cell{width:100%!important;max-width:100%!important;flex-basis:auto!important;min-height:0!important}
+  /* Home rate card: period text ran into the card */
+  body:has(#carousel-0900) #block-5 .cms-text-2{height:auto!important;margin-bottom:0!important}
+  body:has(#carousel-0900) #block-5 .cms-group-1{margin-top:28px!important;position:relative}
+  body:has(#carousel-0900) #block-5 .cms-shape-1{display:none}
+}
+
+/* Mobile submenu toggles need a comfortable target */
+.cms-sidenav .cms-nav-link,.cms-menu-overlay~* .cms-nav-link{min-height:44px;display:flex;align-items:center}
+
+/* ---------- Motion ---------- */
+:root {
+  --animation-custom_in-translate_x: 0px;
+  --animation-custom_in-translate_y: 300px;
+  --animation-custom_in-opacity: 0;
+  --animation-custom_in-rotate: 0deg;
+  --animation-custom_in-scale: 1;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* The page styles set slide distances in px for a 1400 x 900 screen. tan(atan2()) turns them into a ratio;
+   browsers without it fade without sliding. */
+:root{
+  --motion-scale-x:min(1,tan(atan2(100vw,1400px)));
+  --motion-scale-y:min(var(--motion-scale-x),tan(atan2(100vh,900px)));
+}
+@keyframes customAnimationIn{
+  from{transform-origin:center center;transform:translate3d(calc(var(--animation-custom_in-translate_x) * var(--motion-scale-x)),calc(var(--animation-custom_in-translate_y) * var(--motion-scale-y)),0) scale3d(var(--animation-custom_in-scale),var(--animation-custom_in-scale),var(--animation-custom_in-scale)) rotate3d(0,0,1,calc(-1 * var(--animation-custom_in-rotate)));opacity:var(--animation-custom_in-opacity)}
+  to{transform-origin:center center;opacity:1}
+}
+@keyframes customAnimationOut{
+  from{transform-origin:center center;opacity:1}
+  to{transform-origin:center center;transform:translate3d(calc(var(--animation-custom_in-translate_x) * var(--motion-scale-x)),calc(var(--animation-custom_in-translate_y) * var(--motion-scale-y)),0) scale3d(var(--animation-custom_in-scale),var(--animation-custom_in-scale),var(--animation-custom_in-scale)) rotate3d(0,0,1,calc(-1 * var(--animation-custom_in-rotate)));opacity:var(--animation-custom_in-opacity)}
+}
+
+/* Smallest phones: the theme's narrowest sheet is a fixed 340px */
+@media (max-width:359px){
+  .cms-sheet{width:calc(100% - 20px)!important;max-width:100%}
+  .cms-header .cms-sheet,.cms-footer .cms-sheet,.cms-footer .cms-layout-wrap,.cms-footer .cms-layout{max-width:100%!important;width:calc(100% - 20px)!important}
+  section[id] .cms-layout-wrap,section[id] .cms-list,section[id] .cms-group{max-width:100%!important}
+  .cms-footer .cms-layout-wrap,.cms-footer .cms-layout{width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+
+/* Header: logo and nav share one flex row, so "Home" can no longer sit on the logo */
+@media (min-width:768px){
+  .cms-header .cms-sheet-1{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;gap:20px;min-height:90px;height:auto!important}
+  .cms-header .cms-sheet-1>.cms-logo{position:static!important;margin:0!important;flex:0 0 auto}
+  .cms-header .cms-sheet-1>.cms-menu-1{position:static!important;margin:0!important;width:auto!important;flex:1 1 auto;min-width:0}
+  .cms-header .cms-nav-1{justify-content:flex-end}
+  .cms-header .cms-logo{width:104px!important;height:auto!important}
+}
+@media (min-width:768px) and (max-width:991px){
+  .cms-header .cms-sheet-1{width:calc(100% - 48px)!important;margin:0 auto!important}
+  .cms-header .cms-sheet-1>.cms-menu-1{flex:0 0 auto}
+}
+@media (min-width:992px) and (max-width:1399px){
+  .cms-header .cms-nav-1>li>a{padding-left:9px!important;padding-right:9px!important;font-size:14px!important}
+  .cms-header .cms-nav-1>li{margin:0!important}
+}
+/* Off-canvas menu: the panel's inner wrapper has no side padding */
+.cms-sidenav .cms-nav-link,.cms-menu-overlay~* .cms-nav-link,.cms-popupmenu-items>.cms-nav-item>.cms-nav-link{box-sizing:border-box}
+.cms-menu .cms-sidenav .cms-popupmenu-items{padding:0 20px!important;box-sizing:border-box}
+
+/* The theme pins .custom-expanded elements to fixed pixel widths and negative margins.
+   These rules only correct sizing and flow on smaller screens. */
+
+/* The right-aligned margin on publication buttons needs a block-level box */
+.cms-repeater-item .cms-doc-pending{display:table}
+
+/* Below the authored desktop width */
+@media (max-width:1399px){
+  /* Inner-page hero banner fell to 60px / 20px wide */
+  section>.custom-expanded.cms-image{width:100%!important}
+  /* Home benefits and Award panels fell to 100px wide, stacking text one letter per line */
+  .cms-group.custom-expanded>.cms-container-layout>.cms-layout-wrap.custom-expanded{width:calc(100% - 48px)!important;max-width:1120px;margin-left:auto!important;margin-right:auto!important}
+  /* Fixed-width card panels overflowed narrower cards */
+  .cms-container-layout>.custom-expanded{max-width:100%}
+  /* Contact and icon cards: place the icon beside the text instead of relying on negative margins */
+  .cms-layout-cell>.cms-container-layout:has(>.cms-text+img.cms-image-contain+.cms-text),
+  .cms-layout-cell>.cms-container-layout:has(>img.cms-image+h3.cms-text+p.cms-text){display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-content:center;align-items:start}
+  .cms-layout-cell>.cms-container-layout:has(>.cms-text+img.cms-image-contain+.cms-text)>*,
+  .cms-layout-cell>.cms-container-layout:has(>img.cms-image+h3.cms-text+p.cms-text)>*{width:auto!important;max-width:100%;margin:0!important;grid-column:2}
+  .cms-layout-cell>.cms-container-layout:has(>.cms-text+img.cms-image-contain+.cms-text)>img,
+  .cms-layout-cell>.cms-container-layout:has(>img.cms-image+h3.cms-text+p.cms-text)>img{grid-column:1;grid-row:1 / span 2;width:56px!important;height:56px!important}
+  .cms-layout-cell>.cms-container-layout:has(>img.cms-image+h3.cms-text+p.cms-text)>h3.cms-text-1{grid-column:1 / -1;margin-bottom:16px!important}
+  .cms-layout-cell>.cms-container-layout:has(>img.cms-image+h3.cms-text+p.cms-text)>h3.cms-text-1~img{grid-row:2 / span 2}
+}
+@media (max-width:1399px){
+  /* Pelatihan event cards: icon and text pairs were positioned with pixel margins */
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon){display:grid!important;grid-template-columns:25px minmax(0,1fr) 25px minmax(0,1fr);column-gap:8px;row-gap:12px;align-items:center;align-content:start}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>*{grid-column:1 / -1;width:auto!important;max-width:100%;margin:0!important}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>img{grid-row:1;width:100%!important}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>h5{grid-row:2;margin-top:8px!important}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>.cms-btn{grid-row:5;justify-self:center;margin-top:8px!important}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>:is(.cms-icon-1,.cms-icon-4,.cms-icon-8,.cms-icon-10){grid-row:3;grid-column:1}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>:is(.cms-text-4,.cms-text-7,.cms-text-12,.cms-text-15){grid-row:3;grid-column:2}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>:is(.cms-icon-2,.cms-icon-5,.cms-icon-7,.cms-icon-11){grid-row:3;grid-column:3}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>:is(.cms-text-3,.cms-text-8,.cms-text-11,.cms-text-16){grid-row:3;grid-column:4}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>:is(.cms-icon-3,.cms-icon-6,.cms-icon-9,.cms-icon-12){grid-row:4;grid-column:1}
+  section[id] .cms-layout-cell>.cms-container-layout:has(>img.custom-expanded+h5.cms-text+.cms-file-icon)>:is(.cms-text-5,.cms-text-9,.cms-text-13,.cms-text-17){grid-row:4;grid-column:2 / -1}
+}
+@media (max-width:1199px){
+  /* Card panels wider than their card (RIPLAY) */
+  section[id] .cms-layout-cell>.cms-container-layout>.cms-group{max-width:100%!important;margin-left:0!important;margin-right:0!important}
+  /* Pelatihan dates: the desktop overlay collided with the Event button, so give the list its own place under that card */
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-items:start}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) :is(.cms-layout-wrap-1,.cms-layout-wrap-1>.cms-layout,.cms-layout-wrap-1 .cms-layout-row){display:contents}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded)>.cms-text-1{grid-column:1 / -1;grid-row:1;margin-bottom:32px!important}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) .cms-layout-cell-1{grid-column:1;grid-row:2 / span 2}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) .cms-layout-cell-2{grid-column:2;grid-row:2;min-height:0!important}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) .cms-layout-cell-3{grid-column:3;grid-row:2 / span 2}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) :is(.cms-layout-cell-1,.cms-layout-cell-2,.cms-layout-cell-3){width:auto!important;min-width:0!important;max-width:none!important}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) .cms-layout-cell-2 .cms-group{min-height:0!important}
+  section[id]>.cms-sheet>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded{grid-column:2;grid-row:3;width:auto!important;margin:16px 0 24px!important}
+  section[id]>.cms-sheet>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded .cms-text.cms-align-center{width:50px!important;margin-right:0!important}
+  section[id]>.cms-sheet>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded .cms-small-text{width:auto!important;margin-right:0!important}
+}
+
+/* Tablet: four or more cards in a row left about 150px each, so wrap them into two columns */
+@media (min-width:768px) and (max-width:991px){
+  section[id] .cms-layout-row:has(>.cms-layout-cell:nth-child(4)):not(:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child)){flex-wrap:wrap!important;justify-content:center}
+  section[id] .cms-layout-row:has(>.cms-layout-cell:nth-child(4)):not(:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child))>.cms-layout-cell{flex:0 0 50%!important;width:50%!important;max-width:50%!important}
+}
+
+/* Tablet and phone: card contents follow the card instead of their authored pixel width */
+@media (max-width:991px){
+  section[id] .cms-layout-cell>.cms-container-layout>.cms-group,
+  section[id] .cms-layout-cell>.cms-container-layout>.cms-list,
+  section[id] .cms-layout-cell .cms-group>.cms-container-layout>.cms-text,
+  section[id] .cms-layout-cell .cms-group>.cms-container-layout>.cms-list{width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+
+/* Leftover authored spacing: first blocks carried top margins of 700px to 2400px, leaving empty screens */
+@media (max-width:1399px){
+  section[id] .cms-sheet{min-height:0!important}
+  /* Heading-to-card gaps of up to 442px, and negative margins that collapsed whole sections to zero height */
+  section[id]>.cms-sheet>.cms-text-1+.cms-layout-wrap-1{margin-top:40px!important;margin-bottom:60px!important}
+  section[id]>.cms-sheet>.cms-layout-wrap-1:first-child{margin-top:60px!important}
+  section[id]>.cms-sheet>.cms-group-elements:last-child{margin-bottom:40px!important}
+}
+@media (max-width:1199px){
+  section[id]>.cms-sheet>:first-child{margin-top:40px!important}
+}
+@media (max-width:991px){
+  .cms-section-1 ~ section .cms-layout-cell:not(.cms-image),.cms-section-1 ~ section .cms-container-layout{min-height:0!important}
+  /* Logo strips keep one compact row on tablets; phones use the two-column grid above */
+  section[id]:has(.cms-layout-row>.cms-layout-cell>.cms-container-layout>.cms-image:only-child)>.cms-sheet>*{margin-top:24px!important;margin-bottom:24px!important}
+  section[id] .cms-layout-row:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child)>.cms-layout-cell{min-height:0!important}
+  section[id] .cms-layout-row>.cms-layout-cell>.cms-container-layout:has(>.cms-image:only-child){min-height:0!important}
+}
+@media (min-width:768px) and (max-width:991px){
+  section[id] .cms-layout-row:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child){flex-direction:row!important;flex-wrap:nowrap!important}
+  section[id] .cms-layout-row:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child)>.cms-layout-cell{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+  section[id] .cms-layout-row>.cms-layout-cell>.cms-container-layout>.cms-image:only-child{width:100%!important;height:84px!important;margin:0!important;object-fit:contain;background-size:contain!important;background-position:center!important}
+}
+
+/* Kredit detail cards: the % sign printed on top of the rate */
+@media (max-width:991px){
+  section[id]:not(#carousel-0900) .cms-container-layout>h1.cms-text-1+h3.cms-text-2{padding-left:72px}
+}
+
+/* Phones */
+@media (max-width:767px){
+  /* Publication rows: the title ran underneath the right-aligned button */
+  .cms-list-item .cms-container-layout>.cms-btn+p.cms-text{margin:8px 0 0!important;max-width:100%}
+  /* Logo grid: the theme's min-width kept the two-column rule above from applying */
+  section[id] .cms-layout-row:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child){justify-content:center}
+  section[id] .cms-layout-row:has(>.cms-layout-cell>.cms-container-layout>.cms-image:only-child)>.cms-layout-cell{min-width:0!important}
+  /* Pelatihan dates: stack below the Event card; the desktop overlay only lines up with side-by-side cards */
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded){grid-template-columns:minmax(0,1fr)}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) .cms-layout-cell-1{grid-column:1;grid-row:2}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) .cms-layout-cell-2{grid-column:1;grid-row:3}
+  section[id]>.cms-sheet>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded{grid-column:1;grid-row:4;margin:12px 0 24px!important}
+  section[id]>.cms-sheet:has(>.cms-layout-wrap-1+.cms-layout-wrap-2.custom-expanded) .cms-layout-cell-3{grid-column:1;grid-row:5}
+  /* Picture-only cells (Award, Visi) collapsed to a strip once their min-height was removed */
+  .cms-section-1 ~ section .cms-layout-cell.cms-image:has(>.cms-container-layout:empty){min-height:260px!important}
+}
+
+/* Header: navigation ends on the container's right edge at every width */
+@media (min-width:768px){
+  /* Clearfix pseudo-elements became flex items here and, with the gap, inset the logo and menu by 20px */
+  .cms-header .cms-sheet-1::before,.cms-header .cms-sheet-1::after{content:none}
+  /* .cms-nav-1 is inline-block, so the flex-end above never applied */
+  .cms-header .cms-nav-container{text-align:right}
+  .cms-header .cms-nav-1{text-align:left}
+  .cms-header .cms-nav-1>li:last-child>a{padding-right:0!important}
+}
+@media (max-width:767px){
+  /* The menu was held in place by a fixed left margin; the icon keeps its 44px target */
+  .cms-header .cms-menu-1{margin-left:auto!important;margin-right:0!important}
+  .cms-header .cms-hamburger-link{justify-content:flex-end}
+  .floating-wa{width:58px!important;height:58px!important;padding:10px!important}
+  .floating-wa:hover{width:58px!important}
+  .floating-wa .wa-text{display:none!important}
+}
+
+/* Native responsive menu: hide desktop nav and show the drawer on phones and tablets. */
+@media (max-width:991px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  .cms-header .cms-nav-container{display:none!important}
+  .cms-header .menu-collapse{display:flex!important;align-items:center;justify-content:flex-end}
+  .cms-header .cms-nav-container-collapse{display:flex!important}
+  .cms-header .cms-hamburger-link{display:inline-flex!important}
+}
+@media (min-width:992px){
+  .cms-header .cms-nav-container{display:block!important}
+  .cms-header .menu-collapse{display:none!important}
+  .cms-header .cms-nav-container-collapse{display:none!important}
+}
+
+/* Home hero: every slide fills the screen below the sticky header, on any device.
+   Card and arrows scale with the shorter screen side, so they stay proportional in portrait and landscape. */
+#carousel-0900{
+  --hero-header:90px;
+  --hero-arrow:clamp(24px,4.5vmin,52px);
+  --hero-arrow-edge:clamp(4px,1vw,16px);
+  --hero-btn:clamp(.75rem,.6rem + .6vmin,1rem);
+}
+#carousel-0900 .cms-sheet-1{min-height:calc(100vh - var(--hero-header))!important;min-height:calc(100svh - var(--hero-header))!important;max-width:calc(100% - 2 * (var(--hero-arrow) + var(--hero-arrow-edge) + 8px))!important;display:flex;flex-direction:column;justify-content:flex-end}
+#carousel-0900 .cms-group-1{width:min(100%,clamp(300px,14rem + 22vw,560px))!important;min-height:0!important;margin-top:12px!important;margin-bottom:clamp(32px,6vmin,60px)!important}
+#carousel-0900 .cms-container-layout-1{padding:clamp(14px,3.2vmin,36px)!important}
+/* The headline also follows the card's width, so it keeps two lines in a narrow card */
+#carousel-0900 .cms-text-1{font-size:clamp(1.375rem,min(.75rem + 4vmin,1.19rem + 1.87vw),2.75rem)!important}
+#carousel-0900 .cms-text-2{font-size:clamp(.8125rem,.625rem + 1vmin,1.125rem)!important;margin-top:.7em!important}
+/* The button and its offset outline share one font size, so em values keep them aligned */
+#carousel-0900 .cms-shape-1{font-size:var(--hero-btn);width:13.2em!important;height:3.94em!important;margin:2.4em 0 0 .6em!important}
+#carousel-0900 .cms-btn-1{font-size:var(--hero-btn)!important;padding:1.19em 4em 1.25em 3.9em!important;margin:-4.5em auto 0 0!important}
+/* Arrows: vertically centred, in the gutters beside the card */
+#carousel-0900 .cms-carousel-control{width:var(--hero-arrow)!important;height:var(--hero-arrow)!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+#carousel-0900 .cms-carousel-control-prev{left:var(--hero-arrow-edge)!important}
+#carousel-0900 .cms-carousel-control-next{right:var(--hero-arrow-edge)!important}
+#carousel-0900 .cms-carousel-control span:not(.sr-only),#carousel-0900 .cms-carousel-control svg{width:100%!important;height:100%!important}
+/* Keeps a comfortable touch target when the visible arrow is small */
+#carousel-0900 .cms-carousel-control::before{content:"";position:absolute;inset:-10px -6px}
+@media (max-width:767px){
+  #carousel-0900{--hero-header:98px}
+}
+/* Landscape phones: a wider card, so it stays within the short screen */
+@media (max-height:480px){
+  #carousel-0900 .cms-group-1{width:min(100%,62vw)!important;margin-bottom:24px!important}
+  #carousel-0900 .cms-container-layout-1{padding:12px 16px!important}
+  #carousel-0900 .cms-text-1{font-size:1.375rem!important}
+  #carousel-0900 .cms-shape-1{margin-top:1.4em!important}
+}
+
+/* Home Keuntungan: equal, proportional top and bottom padding. The authored 90px top with a leftover
+   bottom left the last card touching the section edge on phones. Desktop keeps its balanced 90px/88px. */
+@media (max-width:1199px){
+  body:has(#carousel-0900) #block-9{--keu-pad:clamp(32px,7vw,64px);--keu-side:clamp(20px,5vw,40px);--keu-card:clamp(14px,3.5vw,24px)}
+  body:has(#carousel-0900) #block-9,body:has(#carousel-0900) #block-9 .cms-group-1{min-height:0!important}
+  body:has(#carousel-0900) #block-9 .cms-text-1{margin-top:var(--keu-pad)!important;padding-left:var(--keu-side);padding-right:var(--keu-side);box-sizing:border-box}
+  /* The extra 10px offsets the grid's negative gutter */
+  body:has(#carousel-0900) #block-9 .cms-layout-wrap{width:calc(100% - 2 * var(--keu-side))!important;margin:calc(clamp(20px,4vw,36px) + 10px) auto calc(var(--keu-pad) + 10px)!important}
+  body:has(#carousel-0900) #block-9 .cms-layout-cell{min-height:0!important}
+  body:has(#carousel-0900) #block-9 .cms-container-layout-2,body:has(#carousel-0900) #block-9 .cms-container-layout-3{padding:var(--keu-card)!important}
+  body:has(#carousel-0900) #block-9 .cms-image-1,body:has(#carousel-0900) #block-9 .cms-image-2{width:clamp(64px,13vw,97px)!important;height:clamp(64px,13vw,97px)!important;margin:0!important}
+  body:has(#carousel-0900) #block-9 .cms-text-2,body:has(#carousel-0900) #block-9 .cms-text-3{margin:12px 0 0!important}
+}
+
+/* Home Produk & Layanan: fluid card sizes. The gap under each icon was three stacked spacings (83px),
+   and a fixed minimum height left up to 118px empty below the text. */
+body:has(#carousel-0900) #block-11{--prod-pad:clamp(14px,.6rem + 1vw,24px);--prod-icon:clamp(64px,2.5rem + 4vw,88px)}
+body:has(#carousel-0900) #block-11,body:has(#carousel-0900) #block-11 .cms-sheet,body:has(#carousel-0900) #block-11 .cms-layout-cell{min-height:0!important}
+body:has(#carousel-0900) #block-11 .cms-layout-cell>.cms-container-layout{padding:var(--prod-pad)!important}
+body:has(#carousel-0900) #block-11 .cms-layout-cell>.cms-container-layout>.cms-image{width:var(--prod-icon)!important;height:var(--prod-icon)!important;margin:0 auto!important}
+body:has(#carousel-0900) #block-11 .cms-layout-cell .cms-group{width:auto!important;min-height:0!important;margin:clamp(8px,.4rem + .4vw,14px) 0 0!important}
+body:has(#carousel-0900) #block-11 .cms-layout-cell .cms-group>.cms-container-layout{padding:0!important}
+body:has(#carousel-0900) #block-11 .cms-layout-cell .cms-group h3,body:has(#carousel-0900) #block-11 .cms-layout-cell .cms-group h4,body:has(#carousel-0900) #block-11 .cms-layout-cell .cms-group h5{font-size:clamp(1.0625rem,.95rem + .35vw,1.375rem)!important;margin:0 auto!important}
+body:has(#carousel-0900) #block-11 .cms-layout-cell .cms-group p{width:auto!important;font-size:clamp(.8125rem,.77rem + .12vw,.9375rem)!important;margin:clamp(4px,.2rem + .3vw,10px) 0 0!important}
+
+/* Home video: the -87px bottom margin let the next section cover the video, and its 228px height cropped
+   a 16:9 film to a strip. Below desktop width it now keeps its own proportions and pushes the next section down. */
+@media (max-width:1199px){
+  body:has(#carousel-0900) #block-13,body:has(#carousel-0900) #block-13 .cms-sheet{min-height:0!important}
+  body:has(#carousel-0900) #block-13 .cms-video-1{min-height:0!important;aspect-ratio:16 / 9;margin:clamp(24px,5vw,48px) 0 clamp(16px,3vw,24px)!important}
+  /* Caption: an empty middle column left 217px of blank height on phones and squeezed the text on tablets */
+  body:has(#carousel-0900) #block-15,body:has(#carousel-0900) #block-15 .cms-sheet{min-height:0!important}
+  body:has(#carousel-0900) #block-15 .cms-layout-cell:has(>.cms-container-layout:empty){display:none!important}
+  body:has(#carousel-0900) #block-15 .cms-layout-cell{min-height:0!important}
+  body:has(#carousel-0900) #block-15 .cms-text-1{width:auto!important;margin:0!important;font-size:clamp(1rem,.9rem + .5vw,1.5rem)!important}
+  body:has(#carousel-0900) #block-15 .cms-layout-wrap{margin:clamp(8px,2vw,20px) 0 clamp(32px,6vw,60px)!important}
+  body:has(#carousel-0900) #block-15 .cms-text-2{font-size:clamp(1.375rem,1rem + 1.8vw,2.25rem)!important}
+  body:has(#carousel-0900) #block-15 .cms-text-3{font-size:clamp(.875rem,.8rem + .2vw,1rem)!important;margin-top:0!important}
+}
+@media (min-width:768px) and (max-width:1199px){
+  body:has(#carousel-0900) #block-15 .cms-layout-row>.cms-layout-cell{flex:0 0 42%!important;width:42%!important;min-width:0!important;max-width:42%!important}
+  body:has(#carousel-0900) #block-15 .cms-layout-row>.cms-layout-cell:last-child{flex:0 0 58%!important;width:58%!important;max-width:58%!important}
+}
+@media (max-width:767px){
+  body:has(#carousel-0900) #block-15 .cms-container-layout{padding-bottom:12px!important}
+}
+
+/* Footer, below the authored desktop width. Default 30px padding inflated the button and copyright bar,
+   the legal text stayed pinned to 632px, and the columns were placed with negative margins. */
+@media (max-width:1399px){
+  .cms-footer .cms-sheet,.cms-footer .cms-layout-cell-4{min-height:0!important}
+  .cms-footer .cms-container-layout-2,.cms-footer .cms-container-layout-15{padding:0!important}
+  .cms-footer .cms-group-1{min-height:40px}
+  .cms-footer .cms-text-13{width:auto!important;margin:18px clamp(0px,6vw,93px) 0!important}
+  .cms-footer .cms-group-2{margin-top:20px!important}
+}
+@media (max-width:1199px){
+  .cms-footer .cms-layout-wrap-1{margin-top:clamp(28px,5vw,48px)!important}
+  .cms-footer .cms-layout-cell-1,.cms-footer .cms-layout-cell-2,.cms-footer .cms-layout-cell-3{min-height:0!important}
+  .cms-footer .cms-container-layout-1,.cms-footer .cms-container-layout-3,.cms-footer .cms-container-layout-10{padding:0 0 clamp(16px,3vw,24px)!important}
+  .cms-footer .cms-position-1,.cms-footer .cms-text-9{display:none!important}
+  /* Whistleblowing button: icon and label in one centred row instead of an overlap */
+  .cms-footer .cms-group-1{width:fit-content!important;max-width:100%}
+  .cms-footer .cms-container-layout-2{display:flex!important;align-items:center;gap:8px;padding:6px 14px!important}
+  .cms-footer .cms-group-elements-1{flex:0 0 30px;display:flex;align-items:center;width:30px!important;min-height:0!important;margin:0!important}
+  .cms-footer .cms-image-2{margin:0!important}
+  .cms-footer .cms-group-1 .cms-text-1{display:block;align-self:center;position:static;line-height:1.2;margin:0!important;width:auto!important;max-width:none}
+  /* The whole button is the link, not only its label */
+  .cms-footer .cms-group-1 .cms-footer-link{display:block;padding:0}
+  .cms-footer .cms-group-1 .cms-footer-link::after{content:"";position:absolute;inset:0}
+  /* Menu and contact columns now follow their cell */
+  .cms-footer .cms-list-1,.cms-footer .cms-list-2{width:100%!important;margin:0!important}
+  .cms-footer .cms-repeater-1{min-height:0!important}
+  .cms-footer .cms-repeater-2{row-gap:10px;min-height:0!important}
+  .cms-footer .cms-repeater-2 .cms-container-layout{display:flex!important;flex-direction:row;align-items:flex-start;gap:10px;padding:0!important}
+  .cms-footer .cms-repeater-2 .cms-icon{flex:0 0 auto;margin:0!important}
+  .cms-footer .cms-repeater-2 .cms-text{margin:0!important;width:auto!important;flex:1 1 auto;min-width:0}
+}
+@media (min-width:768px) and (max-width:1199px){
+  .cms-footer .cms-layout-row>.cms-layout-cell-1{flex:0 0 32%!important;width:32%!important;min-width:0!important;max-width:32%!important}
+  .cms-footer .cms-layout-row>.cms-layout-cell-2{flex:0 0 26%!important;width:26%!important;min-width:0!important;max-width:26%!important}
+  .cms-footer .cms-layout-row>.cms-layout-cell-3{flex:0 0 42%!important;width:42%!important;min-width:0!important;max-width:42%!important}
+  .cms-footer .cms-image-1{width:clamp(140px,18vw,201px)!important;height:auto!important;aspect-ratio:200 / 121}
+  .cms-footer .cms-group-1{margin:clamp(14px,2vw,24px) 0 0!important;max-width:100%}
+}
+@media (max-width:767px){
+  .cms-footer .cms-image-1{width:clamp(130px,40vw,170px)!important;height:auto!important;aspect-ratio:200 / 121}
+  .cms-footer .cms-group-1{margin-top:16px!important;min-height:44px!important}
+  .cms-footer .cms-footer-link{padding:6px 0}
+  /* The two-column menu matches desktop and shortens the footer */
+  .cms-footer .cms-repeater-1{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-columns:auto!important;column-gap:12px}
+  .cms-footer .cms-repeater-1 .cms-container-layout{padding-left:0!important;padding-right:0!important}
+  /* Contact links are 44px tall tap targets, so centre the icon on them */
+  .cms-footer .cms-repeater-2 .cms-container-layout{align-items:center}
+  .cms-footer .cms-shape-1{margin-top:0!important}
+  .cms-footer .cms-text-13{margin:14px 0 0!important}
+  .cms-footer .cms-text-14{margin:10px 12px!important}
+}
+
+/* Sejarah Visi & Misi: each arrow shares a row with its sentence, so they line up at every width */
+.cms-misi-list{--misi-arrow:clamp(14px,.7rem + .6vw,22px);list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(10px,.5rem + .9vw,25px)}
+.cms-misi-item{display:flex;align-items:flex-start;gap:clamp(10px,.5rem + .7vw,19px)}
+.cms-misi-item .cms-icon{flex:0 0 var(--misi-arrow);width:var(--misi-arrow);height:calc(var(--misi-arrow) * 1.36);margin:0;padding:0}
+.cms-misi-item .cms-icon img{display:block;width:100%;height:100%;object-fit:contain}
+.cms-misi-item .cms-text{flex:1 1 auto;min-width:0;width:auto;margin:0;font-family:"DM Sans";font-size:1.125rem;line-height:1.4}
+@media (max-width:1399px){
+  /* In and out slides were a fixed 300px, longer than a phone card and past the end of the section */
+  body:has(.cms-misi-list) #block-3 :is(.cms-image-1,.cms-layout-cell-2,.cms-layout-cell-3){--animation-custom_in-translate_y:clamp(36px,8vw,110px);--motion-scale-y:1}
+  .cms-misi-item .cms-text{font-size:clamp(.875rem,.8rem + .3vw,1rem)}
+  body:has(.cms-misi-list) #block-3 .cms-text-2,body:has(.cms-misi-list) #block-3 .cms-text-4{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.25rem)!important;margin-right:0!important}
+  body:has(.cms-misi-list) #block-3 .cms-text-3{font-size:clamp(.875rem,.8rem + .3vw,1rem)!important;margin-top:clamp(10px,1.5vw,24px)!important}
+  .cms-misi-list{margin-top:clamp(12px,1.5vw,24px)}
+  body:has(.cms-misi-list) #block-3 .cms-container-layout-2,body:has(.cms-misi-list) #block-3 .cms-container-layout-3{padding:clamp(16px,2.6vw,30px)!important}
+  body:has(.cms-misi-list) #block-3 .cms-layout-cell-2,body:has(.cms-misi-list) #block-3 .cms-layout-cell-3{min-height:0!important}
+  /* The photo is anchored at the bottom of its cell, where the person stands */
+  body:has(.cms-misi-list) #block-3 .cms-image-1{min-height:0!important;background-position:50% 100%!important}
+}
+/* Small desktop and landscape tablet: a wider photo column, so its full height shows beside Misi */
+@media (min-width:992px) and (max-width:1199px){
+  body:has(.cms-misi-list) #block-3 .cms-layout-wrap .cms-layout-row{display:grid!important;grid-template-columns:minmax(0,30fr) minmax(0,22fr) minmax(0,48fr)}
+  body:has(.cms-misi-list) #block-3 .cms-layout-row>.cms-layout-cell{width:auto!important;min-width:0!important;max-width:none!important}
+}
+/* Tablet and phone: one column of photo, Visi and Misi. The photo card takes the artwork's own shape, so the
+   artwork fills it edge to edge. Only the plain orange at the top of the artwork is cropped, never the person. */
+@media (max-width:991px){
+  body:has(.cms-misi-list) #block-3 .cms-layout-wrap .cms-layout-row{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  body:has(.cms-misi-list) #block-3 .cms-layout-row>.cms-layout-cell{grid-column:1;width:auto!important;min-width:0!important;max-width:none!important}
+  body:has(.cms-misi-list) #block-3 .cms-layout-row>.cms-image-1{box-sizing:content-box;justify-self:center;width:var(--visi-card)!important;aspect-ratio:901 / 1066;height:auto;background-size:100% auto!important;background-position:50% 100%!important;background-origin:padding-box;background-clip:padding-box}
+  body:has(.cms-misi-list) #block-3{--visi-card:clamp(300px,44vw,400px)}
+}
+@media (max-width:575px){
+  body:has(.cms-misi-list) #block-3{--visi-card:100%}
+}
+
+/* Home Promo Hari Ini: one card layout at every width. Even padding, the image at the banners' own 4:3 shape
+   so nothing is cropped, and title and text aligned to the image. Text was 10px and touched the card edge. */
+body:has(#carousel-0900) #block-16{--promo-pad:clamp(12px,.5rem + .8vw,18px)}
+body:has(#carousel-0900) #block-16,body:has(#carousel-0900) #block-16 .cms-sheet,body:has(#carousel-0900) #block-16 .cms-layout-cell{min-height:0!important}
+body:has(#carousel-0900) #block-16 .cms-layout-cell:has(>.cms-container-layout>img){border-radius:16px;overflow:hidden}
+body:has(#carousel-0900) #block-16 .cms-layout-cell:has(>.cms-container-layout>img)>.cms-container-layout{display:flex!important;flex-direction:column;padding:var(--promo-pad)!important;border-radius:16px}
+body:has(#carousel-0900) #block-16 .cms-layout-cell:has(>.cms-container-layout>img) img{display:block;width:100%!important;max-width:100%;height:auto!important;aspect-ratio:1200 / 896;object-fit:cover;margin:0!important;border-radius:10px}
+body:has(#carousel-0900) #block-16 .cms-layout-cell:has(>.cms-container-layout>img) h5.cms-text{width:auto!important;margin:clamp(10px,.5rem + .3vw,14px) 0 0!important;font-size:clamp(.9375rem,.85rem + .35vw,1.125rem)!important;line-height:1.3;text-align:left!important}
+body:has(#carousel-0900) #block-16 .cms-layout-cell:has(>.cms-container-layout>img) p.cms-text{width:auto!important;margin:clamp(4px,.2rem + .2vw,8px) 0 0!important;font-size:clamp(.8125rem,.78rem + .12vw,.9375rem)!important;line-height:1.5}
+/* Small tablets: two cards per row, so an image never fills the whole screen */
+@media (min-width:576px) and (max-width:767px){
+  body:has(#carousel-0900) #block-16 .cms-layout-col .cms-layout-row{flex-direction:row!important;flex-wrap:nowrap!important;gap:24px}
+  body:has(#carousel-0900) #block-16 .cms-layout-col .cms-layout-row>.cms-layout-cell{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;border-left-width:0!important;border-right-width:0!important}
+}
+
+/* Home Testimoni: title and card share a real grid instead of a -400px overlap, and the card is redesigned.
+   The markup, the CMS fields and the desktop parallax are unchanged. */
+#block-18{--testi-pad:clamp(20px,3.2vw,36px);display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,685px);column-gap:clamp(24px,4vw,64px);align-items:center;min-height:0!important;height:auto!important;padding:clamp(40px,6vw,72px) max(clamp(20px,5vw,60px),calc((100% - 1320px) / 2))}
+#block-18 .cms-text-10{grid-column:1;grid-row:1;width:auto!important;margin:0!important;font-size:clamp(1.75rem,1.2rem + 2vw,3rem)!important;text-align:left}
+/* Card */
+#block-18 .cms-slider-1{grid-column:2;grid-row:1;width:100%!important;min-height:0!important;margin:0!important;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(8,50,100,.28)!important}
+#block-18 .cms-carousel-item>.cms-container-layout{position:relative;display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:14px;width:100%;padding:var(--testi-pad) var(--testi-pad) calc(var(--testi-pad) + 56px)!important}
+#block-18 .cms-carousel-item>.cms-container-layout::after{content:"\201D";position:absolute;top:clamp(0px,1vw,10px);right:var(--testi-pad);font:700 clamp(4.5rem,3.5rem + 3vw,7rem)/1 "DM Sans",sans-serif;color:rgba(27,117,188,.12);pointer-events:none}
+#block-18 .cms-carousel-item .cms-shape{display:none!important}
+#block-18 .cms-carousel-item p.cms-text{grid-column:1 / -1;grid-row:1;position:relative;z-index:1;margin:0 0 clamp(16px,2vw,22px)!important;padding:clamp(12px,1.5vw,20px) 0 clamp(16px,2vw,22px);border-bottom:1px solid #e6edf4;font-size:clamp(.9375rem,.875rem + .3vw,1.125rem)!important;line-height:1.65;color:#374151;text-align:left!important}
+#block-18 .cms-carousel-item .cms-image{grid-column:1;grid-row:2 / span 2;align-self:center;width:clamp(52px,3rem + 1vw,64px)!important;height:clamp(52px,3rem + 1vw,64px)!important;margin:0!important;background-size:cover!important;background-position:50% 20%!important}
+#block-18 .cms-carousel-item h4.cms-text{grid-column:2;grid-row:2;align-self:end;width:auto!important;margin:0!important;font-size:clamp(1rem,.95rem + .25vw,1.125rem)!important;font-weight:700;line-height:1.3;color:#1b75bc;text-align:left!important}
+#block-18 .cms-carousel-item h6.cms-text{grid-column:2;grid-row:3;align-self:start;width:auto!important;margin:2px 0 0!important;font-size:.875rem!important;font-weight:400;line-height:1.4;color:#6b7280;text-align:left!important}
+/* Controls share one row at the bottom of the card, clear of the content */
+#block-18 .cms-carousel-control{top:auto!important;bottom:calc(var(--testi-pad) - 6px)!important;left:auto!important;width:40px!important;height:40px!important;padding:12px!important;transform:none!important;border-radius:50%;background:#eef4fa!important;color:#1b75bc!important;transition:background-color .2s ease,color .2s ease;z-index:2}
+#block-18 .cms-carousel-control:hover,#block-18 .cms-carousel-control:focus-visible{background:#1b75bc!important;color:#fff!important}
+#block-18 .cms-carousel-control-1{right:calc(var(--testi-pad) + 48px)!important}
+#block-18 .cms-carousel-control-2{right:var(--testi-pad)!important}
+#block-18 .cms-carousel-control span:not(.sr-only),#block-18 .cms-carousel-control svg{display:block;width:100%!important;height:100%!important}
+#block-18 .cms-carousel-indicators{left:var(--testi-pad)!important;right:auto!important;bottom:calc(var(--testi-pad) + 10px)!important;width:auto!important;margin:0!important;padding:0;transform:none!important;justify-content:flex-start;align-items:center;gap:8px;z-index:2}
+#block-18 .cms-carousel-indicators li{flex:none;width:8px!important;height:8px!important;margin:0!important;border:0;border-radius:4px;background:#cdd9e5!important;opacity:1;transition:width .25s ease,background-color .25s ease}
+#block-18 .cms-carousel-indicators li.cms-active{width:24px!important;background:#1b75bc!important}
+/* iOS has no fixed backgrounds and tablets report as desktop, which broke the parallax image on these screens */
+@media (max-width:1199px){
+  #block-18{background-attachment:scroll!important;background-size:cover!important;background-position:50% 50%!important}
+}
+/* Touch and narrow screens: parallax moves a background layer with a transform, which iOS supports (see site.js) */
+#block-18.has-touch-parallax{position:relative;overflow:hidden;isolation:isolate;background-attachment:scroll!important}
+#block-18.has-touch-parallax::before{content:"";display:block;position:absolute;left:0;right:0;top:calc(var(--testi-bleed,0px) * -1);bottom:calc(var(--testi-bleed,0px) * -1);z-index:-1;background:inherit;background-attachment:scroll!important;background-size:cover!important;background-position:50% 50%!important;transform:translate3d(0,var(--testi-shift,0px),0);will-change:transform;pointer-events:none}
+/* Tablet and phone: title above the card */
+@media (max-width:991px){
+  #block-18{grid-template-columns:minmax(0,1fr);row-gap:clamp(20px,4vw,32px)}
+  #block-18 .cms-text-10{grid-column:1;grid-row:1;text-align:center}
+  #block-18 .cms-slider-1{grid-column:1;grid-row:2;max-width:640px;margin:0 auto!important}
+}
+
+/* Carousels take horizontal swipes; the browser keeps vertical scrolling and pinch zoom */
+.cms-carousel:not(.cms-form){touch-action:pan-y pinch-zoom}
+
+/* Hero banner on inner pages: one shape (2752 x 1536, at most 500px high) on every page.
+   The header is fixed here, so the banner starts below it. */
+body.cms-body{padding:0!important}
+section.cms-section-1:has(>.custom-expanded.cms-image-1){min-height:0!important}
+body.cms-overlap>section.cms-section-1:has(>.custom-expanded.cms-image-1){padding-top:90px}
+@media (max-width:767px){
+  body.cms-overlap>section.cms-section-1:has(>.custom-expanded.cms-image-1){padding-top:98px}
+}
+section.cms-section-1>.custom-expanded.cms-image-1{min-height:0!important;height:auto!important;max-height:500px;aspect-ratio:2752 / 1536;--bottom-left-radius:min(70px,5vw);--bottom-right-radius:min(70px,5vw)}
+section.cms-section-1>.custom-expanded.cms-image-1[data-image-width="3392"][data-image-height="1248"]{background-position:82% 50%!important}
+section.cms-section-1>.custom-expanded.cms-image-1>.cms-container-layout-1{min-height:0!important;padding:0!important}
+
+/* Inner-page intro: below desktop the empty spacer cell is dropped, because it squeezed
+   the heading into one word per line. */
+@media (max-width:991px){
+  section.cms-section-2 .cms-layout-row>.cms-layout-cell:not(.cms-image):has(>.cms-container-layout:empty){display:none!important}
+  section.cms-section-2 .cms-layout-row>.cms-layout-cell>.cms-container-layout>:is(h1,h2,h3).cms-text-1{font-size:clamp(1.5rem,1rem + 2.5vw,2.25rem)!important;line-height:1.3!important}
+}
+@media (min-width:768px) and (max-width:991px){
+  section.cms-section-2 .cms-layout-row:has(>.cms-layout-cell:not(.cms-image)>.cms-container-layout:empty)>.cms-layout-cell{flex:1 1 0!important;max-width:none!important;width:auto!important}
+  section.cms-section-2 .cms-layout-row:has(>.cms-layout-cell:not(.cms-image)>.cms-container-layout:empty)>.cms-layout-cell+.cms-layout-cell{padding-left:24px}
+}
+@media (max-width:767px){
+  section.cms-section-2 .cms-layout-row:has(>.cms-layout-cell:not(.cms-image)>.cms-container-layout:empty)>.cms-layout-cell:first-child>.cms-container-layout{padding-bottom:12px!important}
+}
+
+/* Icon cards: the grey panel fills the card below the logo so buttons line up at the bottom.
+   Desktop sizes are unchanged. */
+section[id] .cms-layout-cell>.cms-container-layout:has(>.cms-image+.cms-group.cms-radius){display:flex!important;flex-direction:column;padding:16px!important}
+section[id] .cms-layout-cell>.cms-container-layout:has(>.cms-image+.cms-group.cms-radius)>.cms-image{flex:none;margin-left:auto!important;margin-right:auto!important}
+section[id] .cms-layout-cell>.cms-container-layout:has(>.cms-image+.cms-group.cms-radius)>.cms-group{flex:1 1 auto;width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;margin-top:clamp(20px,2.8vw,40px)!important}
+section[id] .cms-layout-cell>.cms-container-layout>.cms-image+.cms-group.cms-radius>.cms-container-layout{display:flex!important;flex-direction:column;padding:20px!important}
+section[id] .cms-layout-cell>.cms-container-layout>.cms-image+.cms-group.cms-radius>.cms-container-layout>:is(h1,h2,h3,h4,h5,h6){margin:0!important}
+section[id] .cms-layout-cell>.cms-container-layout>.cms-image+.cms-group.cms-radius>.cms-container-layout>p{margin:clamp(12px,1.4vw,20px) 0 0!important;width:auto!important}
+section[id] .cms-layout-cell>.cms-container-layout>.cms-image+.cms-group.cms-radius>.cms-container-layout>.cms-btn{margin:auto auto 0!important;align-self:center}
+section[id] .cms-layout-cell>.cms-container-layout>.cms-image+.cms-group.cms-radius>.cms-container-layout>:not(.cms-btn):has(+.cms-btn){margin-bottom:24px!important}
+@media (max-width:1199px){
+  section[id] .cms-layout-cell>.cms-container-layout:has(>.cms-image+.cms-group.cms-radius)>.cms-group{min-height:0!important}
+}
+@media (max-width:991px){
+  section[id] .cms-layout-cell>.cms-container-layout>.cms-image+.cms-group.cms-radius>.cms-container-layout>h4{font-size:clamp(1.125rem,.9rem + .9vw,1.5rem)!important}
+}
+@media (max-width:767px){
+  section[id] .cms-layout-cell>.cms-container-layout>.cms-image+.cms-group.cms-radius>.cms-container-layout{padding:16px!important}
+}
+@media (max-width:991px){
+  section.cms-section-2:has(.cms-layout-row>.cms-layout-cell:not(.cms-image)>.cms-container-layout:empty)>.cms-sheet{padding-bottom:clamp(24px,5vw,48px)}
+}
+
+/* Whistleblowing "Tentang" cards: one grid for all five cards, so gaps, padding and row heights match.
+   Wide screens: intro on top, four cards in a row. Tablets: 2 x 2 cards. Phones: one column, icon beside the text. */
+#block-3[data-style="whistleblower-s3"] .cms-sheet-1{min-height:0!important}
+#block-3[data-style="whistleblower-s3"] .cms-layout-wrap-1{margin:clamp(32px,5vw,60px) 0!important}
+#block-3[data-style="whistleblower-s3"] .cms-layout>.cms-layout-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#block-3[data-style="whistleblower-s3"] .cms-layout>.cms-layout-row :is([class*="cms-size-"]:not(.cms-layout-cell),.cms-layout-col,.cms-layout-row){display:contents!important}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell{--radius:20px;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;margin:0!important;border:0!important}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell-1{grid-column:1 / -1}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:0!important;padding:24px!important}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>*{width:auto!important;max-width:100%;margin:0!important;padding:0!important}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>img{flex:none;width:64px!important;height:64px!important}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>img+h3{margin-top:20px!important;font-size:1.5rem;line-height:1.25}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>h3+p{margin-top:10px!important}
+#block-3[data-style="whistleblower-s3"] .cms-text-1{font-size:clamp(1.75rem,1.1rem + 2.6vw,2.5rem);line-height:1.2}
+#block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>.cms-text-1+.cms-text-2{margin-top:16px!important}
+@media (min-width:1200px){
+  #block-3[data-style="whistleblower-s3"] .cms-layout>.cms-layout-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell-1>.cms-container-layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:center;padding:40px!important}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>.cms-text-1+.cms-text-2{margin-top:0!important;font-size:1.125rem}
+}
+/* Title sizes: titles in a row wrap to the same number of lines, so the texts below line up */
+@media (min-width:768px) and (max-width:991px){
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>img+h3{font-size:1.3125rem}
+}
+@media (min-width:1400px){
+  #block-3[data-style="whistleblower-s3"] .cms-text-1{font-size:3rem}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>img+h3{font-size:1.875rem;line-height:1.2}
+}
+@media (max-width:575px){
+  #block-3[data-style="whistleblower-s3"] .cms-layout>.cms-layout-row{grid-template-columns:minmax(0,1fr);gap:16px}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout{padding:20px!important}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout:has(>img){display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-content:start}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>img{width:52px!important;height:52px!important}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>img+h3{margin-top:0!important;font-size:1.25rem}
+  #block-3[data-style="whistleblower-s3"] .cms-layout-cell>.cms-container-layout>img+h3+p{margin-top:6px!important}
+}
+
+/* Global Sora font override across legacy, page-scoped, and block styles */
+html,
+body,
+.cms-body,
+.cms-body :is(h1, h2, h3, h4, h5, h6, p, a, span, li, ul, ol, button, input, select, textarea, label, table, th, td, blockquote, strong, em, small, div),
+.cms-custom-font,
+.blk,
+.blk * {
+  font-family: 'Sora', sans-serif !important;
+}
+
+/* Footer polish for Sora typography and clean desktop alignment */
+.cms-footer .cms-layout-wrap-1 {
+  margin-top: 44px !important;
+}
+.cms-footer .cms-layout-cell-1,
+.cms-footer .cms-layout-cell-2,
+.cms-footer .cms-layout-cell-3,
+.cms-footer .cms-layout-cell-4 {
+  min-height: 0 !important;
+}
+.cms-footer .cms-container-layout-1,
+.cms-footer .cms-container-layout-3,
+.cms-footer .cms-container-layout-10 {
+  padding: 0 12px 24px !important;
+}
+.cms-footer .cms-position-1,
+.cms-footer .cms-text-9 {
+  display: none !important;
+}
+/* Whistleblowing button: clean flex layout on all viewports */
+.cms-footer .cms-group-1 {
+  position: relative;
+  display: inline-block !important;
+  width: fit-content !important;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 16px 0 0 !important;
+  padding: 0 !important;
+}
+.cms-footer .cms-container-layout-2 {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 8px;
+  padding: 10px 16px 8px !important;
+}
+.cms-footer .cms-group-elements-1::before,
+.cms-footer .cms-group-elements-1::after {
+  display: none !important;
+}
+.cms-footer .cms-group-elements-1 {
+  flex: 0 0 20px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+.cms-footer .cms-image-2 {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  object-fit: contain;
+}
+.cms-footer .cms-group-1 .cms-text-1 {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  max-width: none;
+  font-size: 0.8125rem !important;
+  font-weight: 500;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+.cms-footer .cms-group-1 .cms-footer-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+.cms-footer .cms-group-1 .cms-footer-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* Footer menu & contact columns */
+.cms-footer .cms-list-1,
+.cms-footer .cms-list-2 {
+  width: 100% !important;
+  margin: 0 !important;
+}
+.cms-footer .cms-repeater-1 {
+  min-height: 0 !important;
+  gap: 10px 28px !important;
+}
+.cms-footer .cms-repeater-1 .cms-container-layout {
+  padding: 2px 0 !important;
+  min-height: 0 !important;
+}
+.cms-footer .cms-repeater-1 .cms-text {
+  margin: 0 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500;
+  line-height: 1.4 !important;
+  white-space: nowrap;
+}
+.cms-footer .cms-repeater-2 {
+  min-height: 0 !important;
+  row-gap: 12px !important;
+}
+.cms-footer .cms-repeater-2 .cms-container-layout {
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+.cms-footer .cms-repeater-2 .cms-icon {
+  flex: 0 0 28px;
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+}
+.cms-footer .cms-repeater-2 .cms-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto !important;
+  margin: 2px 0 0 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.45 !important;
+}
+.cms-footer .cms-repeater-2 .cms-btn {
+  padding: 0 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.45 !important;
+  text-align: left;
+}
+/* Desktop 3-column proportions */
+@media (min-width: 1200px) {
+  .cms-footer .cms-layout-col > .cms-size-30:first-child > .cms-layout-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .cms-footer .cms-layout-row > .cms-layout-cell-1,
+  .cms-footer .cms-layout-row > .cms-layout-cell-2,
+  .cms-footer .cms-layout-row > .cms-layout-cell-3 {
+    min-width: 0 !important;
+    width: auto !important;
+  }
+  .cms-footer .cms-layout-row > .cms-layout-cell-1 {
+    flex: 0 0 26% !important;
+    max-width: 26% !important;
+  }
+  .cms-footer .cms-layout-row > .cms-layout-cell-2 {
+    flex: 1 1 34% !important;
+    max-width: 34% !important;
+  }
+  .cms-footer .cms-layout-row > .cms-layout-cell-3 {
+    flex: 1 1 40% !important;
+    max-width: 40% !important;
+  }
+}
+/* Bottom legal & copyright bar */
+.cms-footer .cms-shape-1 {
+  margin-top: 8px !important;
+}
+.cms-footer .cms-text-13 {
+  width: auto !important;
+  margin: 18px 0 0 !important;
+  font-size: 0.75rem !important;
+  line-height: 1.6 !important;
+}
+.cms-footer .cms-group-2 {
+  width: 100% !important;
+  margin: 20px 0 0 !important;
+  min-height: 0 !important;
+}
+.cms-footer .cms-container-layout-15 {
+  padding: 10px 16px !important;
+  min-height: 0 !important;
+}
+.cms-footer .cms-text-14 {
+  margin: 0 !important;
+  font-size: 0.75rem !important;
+}
+
+/* Index #block-5 (Tingkat Bunga Penjaminan BPR): keep IDR 6.00 % on one centered line in Sora */
+#block-5 .cms-container-layout-1 {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 10px;
+  min-height: 127px;
+  padding: 16px 20px !important;
+}
+#block-5 .cms-text-4 {
+  order: 1;
+  margin: 0 !important;
+  font-size: 1.375rem !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+#block-5 .cms-text-3 {
+  order: 2;
+  margin: 0 !important;
+  font-size: 3.75rem !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+#block-5 .cms-text-5 {
+  order: 3;
+  margin: 0 !important;
+  font-size: 1.375rem !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+
+/* Index #block-6 (Mitra Terbaik Kami): center remaining logos when slots are cleared */
+#block-6 .cms-layout-row {
+  justify-content: center;
+}
+
+/* Index #block-11 (Produk & Layanan Kami): center card descriptions */
+#block-11 .cms-group p.cms-text {
+  text-align: center !important;
+}
